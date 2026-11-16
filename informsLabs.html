@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>InformsLabs – Répertoire de référence en informatique des matériaux</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="InformsLabs : sélection de référence des meilleurs outils, bibliothèques Python, modèles de fondation IA, bases de données et standards dédiés à l'informatique des matériaux (Materials Informatics).">
+    <meta name="robots" content="index, follow">
+    <style>
+        :root {
+            --bg: #050816;
+            --bg-section: #0b1020;
+            --card: #111827;
+            --accent: #fbbf24;
+            --accent-soft: #1d4ed8;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --hacker: #00ff88;
+            --glitch1: #38bdf8;
+            --glitch2: #ec4899;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+            color: var(--text);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        h1, h2, h3 { margin: 0 0 0.5em; }
+        p { margin: 0 0 1em; }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Bannière rapide */
+        .top-banner {
+            background: linear-gradient(90deg, var(--glitch1), var(--glitch2));
+            color: #020617;
+            font-size: 0.85rem;
+            padding: 6px 0;
+        }
+
+        .top-banner-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .top-banner strong {
+            font-weight: 700;
+        }
+
+        .top-banner span {
+            font-size: 0.78rem;
+        }
+
+        /* Navigation + header */
+        header {
+            padding: 14px 0 36px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), transparent 55%),
+                        radial-gradient(circle at top right, rgba(236, 72, 153, 0.25), transparent 55%),
+                        linear-gradient(to bottom, #020617, #020617);
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            gap: 16px;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 999px;
+            background:
+                radial-gradient(circle at 20% 20%, var(--glitch2), transparent 60%),
+                radial-gradient(circle at 80% 80%, var(--glitch1), transparent 55%),
+                radial-gradient(circle at 40% 60%, #020617, #000);
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                0 0 18px rgba(56, 189, 248, 0.75),
+                0 0 28px rgba(236, 72, 153, 0.65);
+            animation: logoGlow 3s ease-in-out infinite alternate;
+            flex-shrink: 0;
+        }
+
+        @keyframes logoGlow {
+            0% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.6), 0 0 18px rgba(236, 72, 153, 0.5); }
+            100% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.9), 0 0 30px rgba(236, 72, 153, 0.9); }
+        }
+
+        .logo-hacker {
+            position: absolute;
+            inset: 0;
+            color: var(--hacker);
+            font-size: 10px;
+            font-family: "Courier New", monospace;
+            opacity: 0.85;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            line-height: 1.1;
+            text-shadow: 0 0 6px rgba(0, 255, 136, 0.9);
+            overflow: hidden;
+        }
+
+        .logo-hacker::before {
+            content: "SiO2\n1010\nLiFe";
+            white-space: pre;
+            position: relative;
+            animation: glitchText 1.8s infinite alternate;
+        }
+
+        .logo-mask {
+            position: absolute;
+            inset: 6px;
+            border-radius: 999px;
+            border: 1px solid rgba(15, 23, 42, 0.9);
+            box-shadow: inset 0 0 10px rgba(15, 23, 42, 0.9);
+        }
+
+        @keyframes glitchText {
+            0%   { transform: translate(0, 0); text-shadow: 0 0 4px rgba(0, 255, 136, 0.8); }
+            25%  { transform: translate(-1px, 0.5px); text-shadow: -1px 0 rgba(56, 189, 248, 0.7); }
+            50%  { transform: translate(1px, -0.5px); text-shadow: 1px 0 rgba(236, 72, 153, 0.7); }
+            75%  { transform: translate(-0.5px, -1px); text-shadow: -1px -1px rgba(0, 255, 136, 0.9); }
+            100% { transform: translate(0.5px, 1px); text-shadow: 0 0 4px rgba(0, 255, 136, 0.9); }
+        }
+
+        .logo-text-main {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .logo-text-sub {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .top-contact {
+            font-size: 0.85rem;
+            text-align: right;
+        }
+
+        .top-contact strong {
+            color: var(--accent);
+        }
+
+        .nav {
+            display: flex;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+
+        .nav button {
+            background: transparent;
+            border: 1px solid rgba(75, 85, 99, 0.8);
+            color: var(--muted);
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav button:hover {
+            border-color: var(--glitch1);
+            color: var(--text);
+        }
+
+        .nav button.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(251, 191, 36, 0.08);
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .hero-left {
+            max-width: 580px;
+        }
+
+        .hero-title {
+            font-size: 2.15rem;
+            margin-bottom: 0.4em;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 1em;
+            line-height: 1.5;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.3em;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            background: rgba(15, 23, 42, 0.7);
+            color: var(--muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .primary-btn {
+            padding: 12px 24px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), #f97316);
+            color: #111827;
+            font-weight: 650;
+            cursor: pointer;
+            font-size: 0.95rem;
+            border: none;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
+        }
+
+        .secondary-btn {
+            padding: 11px 20px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--text);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            border: 1px solid rgba(56, 189, 248, 0.6);
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--glitch1);
+            background: rgba(56, 189, 248, 0.12);
+        }
+
+        .hero-right {
+            max-width: 420px;
+            background: rgba(15, 23, 42, 0.92);
+            border-radius: 16px;
+            padding: 18px 20px;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            box-shadow: 0 18px 55px rgba(15, 23, 42, 0.9);
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        .hero-right h3 {
+            font-size: 0.98rem;
+            margin-bottom: 0.6em;
+            color: var(--glitch1);
+        }
+
+        .hero-right p {
+            margin-bottom: 0.55em;
+            color: var(--muted);
+        }
+
+        .hero-right strong {
+            color: var(--accent);
+        }
+
+        .license-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            font-size: 0.78rem;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(0, 255, 136, 0.14);
+            border: 1px solid rgba(0, 255, 136, 0.5);
+            color: var(--hacker);
+            font-weight: 600;
+        }
+
+        .license-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--hacker);
+            box-shadow: 0 0 6px rgba(0, 255, 136, 0.9);
+        }
+
+        section {
+            padding: 36px 0;
+        }
+
+        section.alt {
+            background: var(--bg-section);
+            border-top: 1px solid rgba(15, 23, 42, 0.9);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            margin-bottom: 0.35em;
+        }
+
+        .section-sub {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 1.4em;
+            line-height: 1.5;
+        }
+
+        .subsection-title {
+            font-size: 1.05rem;
+            color: var(--glitch1);
+            margin: 1.8em 0 0.9em;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed rgba(56, 189, 248, 0.35);
+        }
+
+        /* Barre de recherche & filtres */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(55, 65, 81, 0.9);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 24px;
+        }
+
+        .search-input {
+            flex: 1 1 250px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            border: 1px solid rgba(75, 85, 99, 0.95);
+            background-color: #020617;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--glitch1);
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-pill {
+            background: #020617;
+            border: 1px solid rgba(75, 85, 99, 0.85);
+            color: var(--muted);
+            padding: 6px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            transition: all 0.15s ease;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--glitch1);
+            color: var(--text);
+        }
+
+        .filter-pill.active {
+            border-color: var(--accent);
+            color: #111827;
+            background: var(--accent);
+            font-weight: 600;
+        }
+
+        .services-grid,
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: rgba(15, 23, 42, 0.92);
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid rgba(55, 65, 81, 0.9);
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.18s ease, border-color 0.18s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(56, 189, 248, 0.65);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        .card-link {
+            color: var(--text);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.45);
+        }
+
+        .card-link:hover {
+            color: var(--glitch1);
+            border-bottom-color: var(--glitch1);
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: var(--glitch1);
+            white-space: nowrap;
+            font-family: "Courier New", monospace;
+        }
+
+        .tag-warn {
+            background: rgba(236, 72, 153, 0.14);
+            border-color: rgba(236, 72, 153, 0.45);
+            color: #f472b6;
+        }
+
+        .tag-green {
+            background: rgba(0, 255, 136, 0.12);
+            border-color: rgba(0, 255, 136, 0.4);
+            color: var(--hacker);
+        }
+
+        .card ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .card p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.45;
+            margin-bottom: 0.75em;
+        }
+
+        .card-footer {
+            margin-top: 4px;
+            font-size: 0.76rem;
+            color: var(--accent);
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .card-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            gap: 22px;
+        }
+
+        .schedule-list,
+        .pricing-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-size: 0.9rem;
+        }
+
+        .schedule-item,
+        .pricing-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(55, 65, 81, 0.8);
+        }
+
+        .schedule-day {
+            color: var(--muted);
+        }
+
+        .schedule-time {
+            color: var(--hacker);
+            font-family: "Courier New", monospace;
+            font-size: 0.82rem;
+        }
+
+        .price-label {
+            color: var(--muted);
+        }
+
+        .price-value {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Vues (pages internes) */
+        .view {
+            display: none;
+        }
+
+        /* Formulaires / Générateur Markdown */
+        form, .tool-box {
+            background: rgba(15, 23, 42, 0.96);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.9);
+            border: 1px solid rgba(55, 65, 81, 0.9);
+        }
+
+        .form-sub {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 1.2em;
+            line-height: 1.45;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .field label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 9px;
+            border: 1px solid rgba(75, 85, 99, 0.95);
+            background-color: #020617;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            outline: none;
+            border-color: var(--accent-soft);
+            box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.7);
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .required {
+            color: #f97373;
+            margin-left: 3px;
+        }
+
+        .primary-btn-form {
+            margin-top: 6px;
+            padding: 11px 22px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--accent), #f97316);
+            color: #111827;
+            font-weight: 650;
+            cursor: pointer;
+            font-size: 0.95rem;
+            border: none;
+            width: 100%;
+        }
+
+        .code-output {
+            margin-top: 14px;
+            padding: 12px;
+            background: #020617;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            border-radius: 10px;
+            font-family: "Courier New", monospace;
+            font-size: 0.82rem;
+            color: var(--hacker);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        /* À propos / FAQ */
+        .about-text p {
+            font-size: 0.92rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .faq-item {
+            margin-bottom: 14px;
+            border-bottom: 1px dashed rgba(55, 65, 81, 0.9);
+            padding-bottom: 10px;
+        }
+
+        .faq-item h3 {
+            font-size: 0.98rem;
+            color: var(--text);
+        }
+
+        .faq-item p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 28px;
+            color: var(--muted);
+            border: 1px dashed rgba(75, 85, 99, 0.8);
+            border-radius: 14px;
+            margin-top: 16px;
+        }
+
+        footer {
+            padding: 18px 0 22px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-align: center;
+            border-top: 1px solid rgba(15, 23, 42, 0.9);
+            background: #020617;
+        }
+
+        footer a {
+            color: var(--glitch1);
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .top-right {
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100%;
+            }
+            .top-contact {
+                text-align: left;
+            }
+            .nav {
+                flex-wrap: wrap;
+            }
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script>
+        let currentCategory = "all";
+
+        // Gestion des vues (pages internes)
+        function showView(view) {
+            const views = ["home", "about", "faq", "contribute"];
+            views.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = (id === view ? "block" : "none");
+            });
+
+            const navButtons = document.querySelectorAll(".nav button[data-view]");
+            navButtons.forEach(btn => {
+                if (btn.getAttribute("data-view") === view) {
+                    btn.classList.add("active");
+                } else {
+                    btn.classList.remove("active");
+                }
+            });
+
+            window.scrollTo(0, 0);
+        }
+
+        function goToDirectory() {
+            showView("home");
+            setTimeout(() => {
+                const dir = document.getElementById("directory");
+                if (dir) dir.scrollIntoView({ behavior: "smooth" });
+            }, 60);
+        }
+
+        // Filtrage du répertoire (catégorie + recherche texte)
+        function setCategory(category, btn) {
+            currentCategory = category;
+            document.querySelectorAll(".filter-pill").forEach(pill => pill.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            filterDirectory();
+        }
+
+        function filterDirectory() {
+            const query = (document.getElementById("search-input")?.value || "").toLowerCase().trim();
+            const blocks = document.querySelectorAll(".category-block");
+            let totalVisibleCards = 0;
+
+            blocks.forEach(block => {
+                const blockCat = block.getAttribute("data-category");
+                const matchesCat = (currentCategory === "all" || blockCat === currentCategory);
+                const cards = block.querySelectorAll(".resource-card");
+                let visibleInBlock = 0;
+
+                cards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    const matchesQuery = !query || text.includes(query);
+                    if (matchesCat && matchesQuery) {
+                        card.style.display = "flex";
+                        visibleInBlock++;
+                        totalVisibleCards++;
+                    } else {
+                        card.style.display = "none";
+                    }
+                });
+
+                block.style.display = visibleInBlock > 0 ? "block" : "none";
+            });
+
+            // Gestion des titres parents (ex: Logiciels et bibliothèques)
+            const libSection = document.getElementById("section-libraries");
+            if (libSection) {
+                const visibleSub = libSection.querySelectorAll(".category-block[style*='display: block'], .category-block:not([style*='display: none'])");
+                let hasVisibleSub = false;
+                libSection.querySelectorAll(".category-block").forEach(b => {
+                    if (b.style.display !== "none") hasVisibleSub = true;
+                });
+                libSection.style.display = hasVisibleSub ? "block" : "none";
+            }
+
+            const emptyState = document.getElementById("empty-state");
+            if (emptyState) {
+                emptyState.style.display = totalVisibleCards === 0 ? "block" : "none";
+            }
+        }
+
+        // Générateur de snippet Markdown pour contribuer au README.md
+        function generateMarkdown(e) {
+            e.preventDefault();
+            const name = document.getElementById("contrib-name").value.trim();
+            const url = document.getElementById("contrib-url").value.trim();
+            const tech = document.getElementById("contrib-tech").value.trim();
+            const section = document.getElementById("contrib-section").value;
+            const desc = document.getElementById("contrib-desc").value.trim();
+
+            const techPart = tech ? ` (**${tech}**)` : "";
+            const md = `Section cible : ${section}\n\n* [${name}](${url})${techPart} – ${desc}`;
+
+            const output = document.getElementById("md-output");
+            output.textContent = md;
+            output.style.display = "block";
+            document.getElementById("copy-md-btn").style.display = "inline-block";
+        }
+
+        function copyMarkdown() {
+            const text = document.getElementById("md-output").textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById("copy-md-btn");
+                btn.textContent = "Copié dans le presse-papier ✓";
+                setTimeout(() => {
+                    btn.textContent = "Copier le Markdown";
+                }, 2000);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            showView("home");
+            filterDirectory();
+        });
+    </script>
+</head>
+<body>
+
+<div class="top-banner">
+    <div class="container top-banner-inner">
+        <div>
+            <strong>InformsLabs – Materials Informatics</strong>
+        </div>
+        <div>
+            <span>Répertoire open source : simulation atomistique, MLIP, IA générative, bases DFT &amp; standards FAIR (CC0 1.0)</span>
+        </div>
+    </div>
+</div>
+
+<header>
+    <div class="container">
+        <div class="top-bar">
+            <div class="logo-wrap">
+                <div class="logo-circle">
+                    <div class="logo-hacker"></div>
+                    <div class="logo-mask"></div>
+                </div>
+                <div>
+                    <div class="logo-text-main">InformsLabs</div>
+                    <div class="logo-text-sub">Informatique des matériaux &amp; IA scientifique</div>
+                </div>
+            </div>
+            <div class="top-right">
+                <div class="nav">
+                    <button data-view="home" onclick="showView('home')">Accueil</button>
+                    <button data-view="about" onclick="showView('about')">À propos</button>
+                    <button data-view="faq" onclick="showView('faq')">FAQ</button>
+                    <button data-view="contribute" onclick="showView('contribute')">Contribuer</button>
+                </div>
+                <div class="top-contact">
+                    <div>Dépôt &amp; Site :</div>
+                    <div><strong>teremuhamblin.github.io/InformsLabs</strong></div>
+                    <a class="license-pill"
+                       href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr"
+                       target="_blank" rel="noopener noreferrer">
+                        <span class="license-dot"></span>
+                        Licence CC0 1.0
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero">
+            <div class="hero-left">
+                <h1 class="hero-title">Informatique des matériaux</h1>
+                <p class="hero-subtitle">
+                    Une sélection de référence des meilleurs <strong>outils</strong>, <strong>modèles IA</strong>,
+                    <strong>bases de données</strong> et <strong>standards</strong> dédiés à l’informatique des matériaux
+                    (<em>Materials Informatics</em>).
+                </p>
+
+                <div class="hero-badges">
+                    <span class="badge">Ab initio &amp; DFT</span>
+                    <span class="badge">Workflows Python</span>
+                    <span class="badge">MLIP &amp; GNN</span>
+                    <span class="badge">Modèles de fondation</span>
+                    <span class="badge">Données FAIR &amp; OPTIMADE</span>
+                </div>
+
+                <div class="hero-actions">
+                    <button class="primary-btn" onclick="goToDirectory()">
+                        Explorer le répertoire
+                    </button>
+                    <button class="secondary-btn" onclick="showView('contribute')">
+                        Proposer un outil (PR)
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <h3>🔬 Qu'est-ce que l'informatique des matériaux ?</h3>
+                <p>
+                    Elle se situe au carrefour de la <strong>science des matériaux</strong>, de
+                    <strong>l'intelligence artificielle</strong> et de la <strong>science des données</strong>.
+                </p>
+                <p>
+                    Elle accélère la découverte et la conception de nouveaux matériaux en associant les méthodes de
+                    simulation physique (<em>ab initio</em>, DFT, dynamique moléculaire) aux approches
+                    d'apprentissage automatique (<em>Machine Learning</em>).
+                </p>
+                <p style="margin-top:0.6em;margin-bottom:0;">
+                    <strong>Statut :</strong> Projet collaboratif ouvert aux Pull Requests sous licence
+                    <strong>CC0 1.0 (Domaine Public)</strong>.
+                </p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ACCUEIL / RÉPERTOIRE -->
+<section id="home" class="view">
+    <div class="container" id="directory">
+        <h2 class="section-title">Répertoire des ressources InformsLabs</h2>
+        <p class="section-sub">
+            Filtrez par domaine ou recherchez directement un outil, une bibliothèque, un modèle de fondation ou une base de données.
+        </p>
+
+        <!-- Barre de recherche & filtres -->
+        <div class="filter-bar">
+            <input type="search" id="search-input" class="search-input"
+                   placeholder="Rechercher (ex: MACE, DFT, Pymatgen, NOMAD, OPTIMADE, NIST...)"
+                   oninput="filterDirectory()">
+            <div class="filter-pills">
+                <button class="filter-pill active" onclick="setCategory('all', this)">Tout</button>
+                <button class="filter-pill" onclick="setCategory('workflows', this)">Workflows</button>
+                <button class="filter-pill" onclick="setCategory('mlip', this)">MLIP &amp; Graphes</button>
+                <button class="filter-pill" onclick="setCategory('ml', this)">Analyse &amp; ML</button>
+                <button class="filter-pill" onclick="setCategory('ai', this)">IA &amp; Plateformes</button>
+                <button class="filter-pill" onclick="setCategory('databases', this)">Bases de données</button>
+                <button class="filter-pill" onclick="setCategory('standards', this)">Standards</button>
+            </div>
+        </div>
+
+        <!-- 1. LOGICIELS ET BIBLIOTHÈQUES -->
+        <div id="section-libraries">
+            <h2 class="section-title" style="margin-top:10px;">🛠 Logiciels et bibliothèques</h2>
+
+            <!-- Workflows -->
+            <div class="category-block" data-category="workflows">
+                <h3 class="subsection-title">Simulation &amp; Gestion de flux de calcul (Workflows)</h3>
+                <div class="services-grid">
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="http://aiida.net" target="_blank" rel="noopener noreferrer">AiiDA</a></h3>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p>Automatisation des calculs <em>ab initio</em> et traçabilité complète des données avec graphes de provenance.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="http://aiida.net" target="_blank" rel="noopener noreferrer">aiida.net ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="https://wiki.fysik.dtu.dk/ase" target="_blank" rel="noopener noreferrer">ASE</a></h3>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p>Environnement standard de configuration, manipulation et simulation atomistique.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://wiki.fysik.dtu.dk/ase" target="_blank" rel="noopener noreferrer">wiki.fysik.dtu.dk/ase ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3>
+                                    <a class="card-link" href="https://github.com/materialsproject/atomate2" target="_blank" rel="noopener noreferrer">atomate2</a>
+                                    &amp;
+                                    <a class="card-link" href="https://github.com/materialsproject/jobflow" target="_blank" rel="noopener noreferrer">jobflow</a>
+                                </h3>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p>La nouvelle génération de bibliothèques d'orchestration de calculs DFT et matériaux (successeurs de <em>FireWorks</em> et <em>atomate</em>).</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/materialsproject/atomate2" target="_blank" rel="noopener noreferrer">atomate2 ↗</a>
+                            <a href="https://github.com/materialsproject/jobflow" target="_blank" rel="noopener noreferrer">jobflow ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="https://github.com/arosen93/quacc" target="_blank" rel="noopener noreferrer">quacc</a></h3>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p>Plateforme moderne et modulaire de calculs haut débit pour la chimie quantique et l'état solide.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/arosen93/quacc" target="_blank" rel="noopener noreferrer">GitHub quacc ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MLIP -->
+            <div class="category-block" data-category="mlip">
+                <h3 class="subsection-title">Graphes de neurones et potentiels d'apprentissage (MLIP)</h3>
+                <div class="services-grid">
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="https://github.com/ACEsuit/mace" target="_blank" rel="noopener noreferrer">MACE</a></h3>
+                                <span class="tag">Python / PyTorch</span>
+                            </div>
+                            <p>Architecture de potentiels interatomiques équivariants de référence pour la dynamique moléculaire rapide et précise.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/ACEsuit/mace" target="_blank" rel="noopener noreferrer">GitHub ACEsuit/mace ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="https://github.com/C-PAC/chgnet" target="_blank" rel="noopener noreferrer">CHGNet</a></h3>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p>Potentiel universel basé sur les réseaux de neurones sur graphes prenant en compte les interactions électroniques et orbitales.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/C-PAC/chgnet" target="_blank" rel="noopener noreferrer">GitHub chgnet ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="https://github.com/materialsproject/matgl" target="_blank" rel="noopener noreferrer">matgl</a></h3>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p><em>Materials Graph Library</em> (par l'équipe du Materials Project), implémentant des modèles MEGNet et M3GNet.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/materialsproject/matgl" target="_blank" rel="noopener noreferrer">GitHub matgl ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="https://github.com/usnistgov/alignn" target="_blank" rel="noopener noreferrer">ALIGNN</a></h3>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p>Réseau sur graphes modélisant explicitement les angles de liaison, développé par le NIST.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/usnistgov/alignn" target="_blank" rel="noopener noreferrer">GitHub usnistgov/alignn ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analyse & ML -->
+            <div class="category-block" data-category="ml">
+                <h3 class="subsection-title">Analyse &amp; Machine Learning appliqué aux matériaux</h3>
+                <div class="services-grid">
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="https://pymatgen.org" target="_blank" rel="noopener noreferrer">Pymatgen</a></h3>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p>Bibliothèque open source de référence pour l'analyse structurale, thermodynamique et cristallographique.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://pymatgen.org" target="_blank" rel="noopener noreferrer">pymatgen.org ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="https://github.com/hackingmaterials/matminer" target="_blank" rel="noopener noreferrer">matminer</a></h3>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p>Extraction de descripteurs (<em>featurization</em>) et fouille de données pour les structures cristallines et compositions.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/hackingmaterials/matminer" target="_blank" rel="noopener noreferrer">GitHub matminer ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="https://github.com/txie-93/cdvae" target="_blank" rel="noopener noreferrer">CDVAE</a></h3>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p>Modèle génératif (auto-encodeur variationnel à diffusion) pour la conception inverse de cristaux périodiques.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/txie-93/cdvae" target="_blank" rel="noopener noreferrer">GitHub cdvae ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="https://github.com/anthony-wang/CrabNet" target="_blank" rel="noopener noreferrer">CrabNet</a></h3>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p>Prédiction rapide de propriétés physiques à partir de la seule formule chimique brute.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/anthony-wang/CrabNet" target="_blank" rel="noopener noreferrer">GitHub CrabNet ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="https://github.com/rdkit/rdkit" target="_blank" rel="noopener noreferrer">RDKit</a></h3>
+                                <span class="tag">C++ / Python</span>
+                            </div>
+                            <p>Boîte à outils de référence mondiale en chimio-informatique et modélisation moléculaire.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/rdkit/rdkit" target="_blank" rel="noopener noreferrer">GitHub rdkit ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="card resource-card">
+                        <div>
+                            <div class="card-header">
+                                <h3><a class="card-link" href="https://github.com/materialsproject/matbench" target="_blank" rel="noopener noreferrer">matbench</a></h3>
+                                <span class="tag">Python</span>
+                            </div>
+                            <p>Benchmark standardisé évaluant la performance des modèles ML sur des jeux de données réels de matériaux.</p>
+                        </div>
+                        <div class="card-footer">
+                            <a href="https://github.com/materialsproject/matbench" target="_blank" rel="noopener noreferrer">GitHub matbench ↗</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. MODÈLES DE FONDATION ET INITIATIVES IA -->
+        <div class="category-block" data-category="ai" style="margin-top:34px;">
+            <h2 class="section-title">☁️ Modèles de fondation et initiatives IA</h2>
+            <p class="section-sub">Plateformes cloud, modèles fondamentaux atomistiques et acteurs européens de l'IA générative pour les matériaux.</p>
+
+            <div class="services-grid">
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://www.materialsproject.org" target="_blank" rel="noopener noreferrer">Materials Project</a></h3>
+                            <span class="tag tag-green">Plateforme</span>
+                        </div>
+                        <p>Plateforme ouverte combinant base de données DFT, API REST et outils d'analyse en ligne.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://www.materialsproject.org" target="_blank" rel="noopener noreferrer">materialsproject.org ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://deepmind.google/discover/blog/millions-of-new-materials-discovered-with-deep-learning/" target="_blank" rel="noopener noreferrer">GNoME</a></h3>
+                            <span class="tag">Google DeepMind</span>
+                        </div>
+                        <p>Initiative de découverte à grande échelle ayant prédit la stabilité de plus de 2 millions de cristaux.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://deepmind.google/discover/blog/millions-of-new-materials-discovered-with-deep-learning/" target="_blank" rel="noopener noreferrer">Article DeepMind ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://github.com/microsoft/mattersim" target="_blank" rel="noopener noreferrer">MatterSim</a></h3>
+                            <span class="tag">Microsoft</span>
+                        </div>
+                        <p>Modèle de fondation pour les simulations atomistiques multi-éléments à température et pression finies.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://github.com/microsoft/mattersim" target="_blank" rel="noopener noreferrer">GitHub MatterSim ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://www.materialscloud.org/aiidalab" target="_blank" rel="noopener noreferrer">AiiDAlab</a></h3>
+                            <span class="tag tag-green">Cloud Web</span>
+                        </div>
+                        <p>Interface web cloud pour exécuter et partager des flux de calculs AiiDA sans installation locale.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://www.materialscloud.org/aiidalab" target="_blank" rel="noopener noreferrer">materialscloud.org ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://matlantis.com" target="_blank" rel="noopener noreferrer">Matlantis</a></h3>
+                            <span class="tag tag-warn">Commercial</span>
+                        </div>
+                        <p>Plateforme commerciale d'accélération de simulations atomistiques par IA.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://matlantis.com" target="_blank" rel="noopener noreferrer">matlantis.com ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3>
+                                <a class="card-link" href="https://entalpic.ai" target="_blank" rel="noopener noreferrer">Entalpic</a>
+                                &amp;
+                                <a class="card-link" href="https://www.cusp.ai" target="_blank" rel="noopener noreferrer">CuspAI</a>
+                            </h3>
+                            <span class="tag">Startups EU</span>
+                        </div>
+                        <p>Startups européennes spécialisées dans la conception de matériaux décarbonés par IA générative.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://entalpic.ai" target="_blank" rel="noopener noreferrer">entalpic.ai ↗</a>
+                        <a href="https://www.cusp.ai" target="_blank" rel="noopener noreferrer">cusp.ai ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://quantum.microsoft.com" target="_blank" rel="noopener noreferrer">Azure Quantum Elements</a></h3>
+                            <span class="tag">Microsoft Cloud</span>
+                        </div>
+                        <p>Environnement cloud accélérant la simulation chimique et la DFT par calcul haute performance et IA.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://quantum.microsoft.com" target="_blank" rel="noopener noreferrer">quantum.microsoft.com ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. BASES DE DONNÉES DE MATÉRIAUX -->
+        <div class="category-block" data-category="databases" style="margin-top:34px;">
+            <h2 class="section-title">🗄 Bases de données de matériaux</h2>
+            <p class="section-sub">Référentiels massifs de structures cristallines expérimentales et de propriétés calculées par DFT.</p>
+
+            <div class="services-grid">
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://www.materialsproject.org" target="_blank" rel="noopener noreferrer">Materials Project</a></h3>
+                            <span class="tag tag-green">DFT / Ouvert</span>
+                        </div>
+                        <p>Propriétés calculées (DFT) de centaines de milliers de composés inorganiques.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://www.materialsproject.org" target="_blank" rel="noopener noreferrer">materialsproject.org ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://jarvis.nist.gov/" target="_blank" rel="noopener noreferrer">JARVIS-DFT</a></h3>
+                            <span class="tag">NIST</span>
+                        </div>
+                        <p>Référentiel du NIST contenant des dizaines de milliers de calculs précis, spectres et propriétés électroniques.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://jarvis.nist.gov/" target="_blank" rel="noopener noreferrer">jarvis.nist.gov ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="http://www.aflowlib.org" target="_blank" rel="noopener noreferrer">AFLOWlib</a></h3>
+                            <span class="tag">Haut débit</span>
+                        </div>
+                        <p>Dépôt massif de données de structure électronique issues de calculs automatisés à haut débit.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="http://www.aflowlib.org" target="_blank" rel="noopener noreferrer">aflowlib.org ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://www.crystallography.net" target="_blank" rel="noopener noreferrer">COD</a></h3>
+                            <span class="tag tag-green">Libre</span>
+                        </div>
+                        <p><em>Crystallography Open Database</em> – Base libre et participative de structures cristallines expérimentales.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://www.crystallography.net" target="_blank" rel="noopener noreferrer">crystallography.net ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://icsd.products.fiz-karlsruhe.de" target="_blank" rel="noopener noreferrer">ICSD</a></h3>
+                            <span class="tag tag-warn">Propriétaire</span>
+                        </div>
+                        <p>Base exhaustive de référence mondiale pour les structures cristallines inorganiques vérifiées.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://icsd.products.fiz-karlsruhe.de" target="_blank" rel="noopener noreferrer">FIZ Karlsruhe ICSD ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://nomad-lab.eu" target="_blank" rel="noopener noreferrer">NOMAD</a></h3>
+                            <span class="tag tag-green">FAIR / EU</span>
+                        </div>
+                        <p>Grand référentiel FAIR européen pour le partage et l'archivage de calculs atomistiques bruts.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://nomad-lab.eu" target="_blank" rel="noopener noreferrer">nomad-lab.eu ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="http://oqmd.org" target="_blank" rel="noopener noreferrer">OQMD</a></h3>
+                            <span class="tag">DFT</span>
+                        </div>
+                        <p><em>Open Quantum Materials Database</em>, axée sur les enthalpies de formation et les diagrammes de phases.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="http://oqmd.org" target="_blank" rel="noopener noreferrer">oqmd.org ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. STANDARDS ET INTEROPÉRABILITÉ -->
+        <div class="category-block" data-category="standards" style="margin-top:34px;">
+            <h2 class="section-title">📏 Standards et interopérabilité</h2>
+            <p class="section-sub">Spécifications d'API, formats de fichiers et ontologies assurant la compatibilité des données entre plateformes.</p>
+
+            <div class="services-grid">
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://www.optimade.org" target="_blank" rel="noopener noreferrer">OPTIMADE</a></h3>
+                            <span class="tag">API REST</span>
+                        </div>
+                        <p>Spécification d'API REST unifiée permettant d'interroger plusieurs bases de données de matériaux avec une syntaxe unique.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://www.optimade.org" target="_blank" rel="noopener noreferrer">optimade.org ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://www.iucr.org/resources/cif" target="_blank" rel="noopener noreferrer">CIF</a></h3>
+                            <span class="tag">Format IUCr</span>
+                        </div>
+                        <p>Format de fichier standardisé par l'IUCr pour la description des structures cristallographiques.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://www.iucr.org/resources/cif" target="_blank" rel="noopener noreferrer">iucr.org/resources/cif ↗</a>
+                    </div>
+                </div>
+
+                <div class="card resource-card">
+                    <div>
+                        <div class="card-header">
+                            <h3><a class="card-link" href="https://github.com/emmo-repo/EMMO" target="_blank" rel="noopener noreferrer">EMMO</a></h3>
+                            <span class="tag">Ontologie</span>
+                        </div>
+                        <p>Ontologie formelle européenne (<em>European Materials and Modelling Ontology</em>) structurant les connaissances en physique de la matière.</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://github.com/emmo-repo/EMMO" target="_blank" rel="noopener noreferrer">GitHub EMMO ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+            Aucune ressource ne correspond à votre recherche. Essayez un autre mot-clé ou réinitialisez le filtre.
+        </div>
+
+        <!-- Résumé Synthèse / Pipeline -->
+        <section class="alt" style="margin-top:36px;border-radius:18px;">
+            <div class="container" style="padding-top:24px;padding-bottom:26px;">
+                <div class="two-columns">
+                    <div>
+                        <h2 class="section-title">Chaîne de valeur du domaine</h2>
+                        <p class="section-sub">De la simulation quantique à la conception inverse de nouveaux matériaux.</p>
+                        <ul class="schedule-list">
+                            <li class="schedule-item">
+                                <span class="schedule-day">1. Orchestration &amp; Ab initio</span>
+                                <span class="schedule-time">AiiDA, ASE, atomate2, quacc</span>
+                            </li>
+                            <li class="schedule-item">
+                                <span class="schedule-day">2. Archivage &amp; Interopérabilité</span>
+                                <span class="schedule-time">NOMAD, CIF, OPTIMADE, EMMO</span>
+                            </li>
+                            <li class="schedule-item">
+                                <span class="schedule-day">3. Descripteurs &amp; Benchmarks</span>
+                                <span class="schedule-time">Pymatgen, matminer, matbench</span>
+                            </li>
+                            <li class="schedule-item">
+                                <span class="schedule-day">4. Potentiels ML &amp; Génération</span>
+                                <span class="schedule-time">MACE, CHGNet, matgl, CDVAE</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="section-title">Contribution &amp; Licence</h2>
+                        <p class="section-sub">Un projet ouvert, communautaire et librement réutilisable.</p>
+                        <ul class="pricing-list">
+                            <li class="pricing-item">
+                                <span class="price-label">Licence du projet</span>
+                                <span class="price-value">CC0 1.0 (Domaine Public)</span>
+                            </li>
+                            <li class="pricing-item">
+                                <span class="price-label">Contributions</span>
+                                <span class="price-value">PRs &amp; Issues bienvenues</span>
+                            </li>
+                            <li class="pricing-item">
+                                <span class="price-label">Langage dominant</span>
+                                <span class="price-value">Python / PyTorch</span>
+                            </li>
+                        </ul>
+                        <p class="section-sub" style="margin-top:1em;margin-bottom:0;">
+                            Consultez l'onglet <a href="javascript:void(0)" onclick="showView('contribute')" style="color:var(--glitch1);text-decoration:underline;">Contribuer</a> pour générer une fiche prête pour le <code>README.md</code>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="about" class="view">
+    <div class="container">
+        <h2 class="section-title">À propos d'InformsLabs</h2>
+        <p class="section-sub">
+            Comprendre les enjeux de l'informatique des matériaux et la vocation de ce répertoire francophone.
+        </p>
+
+        <div class="two-columns">
+            <div class="about-text">
+                <p>
+                    L'<strong>informatique des matériaux</strong> (<em>Materials Informatics</em>) est une discipline en plein essor,
+                    située à l'intersection de la physique et chimie des matériaux, de l'apprentissage automatique
+                    (<em>Machine Learning</em>) et de l'ingénierie des données.
+                </p>
+                <p>
+                    Historiquement, la découverte d'un nouveau matériau fonctionnel (batteries, catalyseurs, semi-conducteurs,
+                    alliages ou matériaux de capture carbone) reposait sur de longs cycles expérimentaux. Grâce aux calculs
+                    haut débit (DFT) et aux potentiels interatomiques appris par réseaux de neurones (MLIP), il est désormais
+                    possible d'explorer des millions de structures cristallines <em>in silico</em> avant de synthétiser les
+                    plus prometteuses.
+                </p>
+                <p>
+                    <strong>InformsLabs</strong> centralise les références incontournables du domaine : des orchestrateurs de calculs
+                    comme <em>AiiDA</em> ou <em>atomate2</em>, des modèles graphiques équivariants tels que <em>MACE</em> ou <em>CHGNet</em>,
+                    jusqu'aux grands entrepôts FAIR européens (<em>NOMAD</em>) et aux standards (<em>OPTIMADE</em>, <em>CIF</em>, <em>EMMO</em>).
+                </p>
+            </div>
+            <div>
+                <div class="card">
+                    <h3>Les 4 piliers couverts</h3>
+                    <ul>
+                        <li><strong>Workflows &amp; Simulation :</strong> automatiser et tracer les calculs atomistiques et quantiques</li>
+                        <li><strong>MLIP &amp; Machine Learning :</strong> accélérer la dynamique moléculaire et prédire les propriétés</li>
+                        <li><strong>IA &amp; Modèles de fondation :</strong> explorer l'espace chimique à très grande échelle</li>
+                        <li><strong>Bases &amp; Standards :</strong> garantir des données réutilisables et interopérables (FAIR)</li>
+                    </ul>
+                </div>
+                <div class="card" style="margin-top:14px;">
+                    <h3>Domaine public (CC0 1.0)</h3>
+                    <p>
+                        Tout le contenu d'InformsLabs est partagé sans restriction sous licence CC0 1.0 afin de faciliter
+                        son adoption par les chercheurs, étudiants, ingénieurs R&amp;D et équipes pédagogiques.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="view">
+    <div class="container">
+        <h2 class="section-title">Questions fréquentes (FAQ)</h2>
+        <p class="section-sub">
+            Repères rapides sur les concepts et outils référencés dans InformsLabs.
+        </p>
+
+        <div class="faq-item">
+            <h3>Quelle est la différence entre DFT et MLIP (potentiels d'apprentissage) ?</h3>
+            <p>
+                La <strong>DFT</strong> (<em>Density Functional Theory</em>) résout les équations quantiques pour obtenir
+                énergie, forces et propriétés électroniques avec une grande précision, mais reste coûteuse en temps de calcul.
+                Les <strong>MLIP</strong> (<em>Machine Learning Interatomic Potentials</em>, comme MACE, CHGNet ou M3GNet via matgl)
+                apprennent sur des données DFT pour reproduire une précision quasi-quantique à une fraction du coût, permettant
+                des simulations de dynamique moléculaire beaucoup plus longues et sur de plus grands systèmes.
+            </p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Par quels outils Python débuter en informatique des matériaux ?</h3>
+            <p>
+                Le socle classique consiste à associer <strong>ASE</strong> ou <strong>Pymatgen</strong> pour manipuler
+                les structures cristallines (fichiers CIF), <strong>matminer</strong> pour extraire des descripteurs, et
+                l'API du <strong>Materials Project</strong> (ou <strong>OPTIMADE</strong>) pour récupérer des jeux de données prêts à l'emploi.
+            </p>
+        </div>
+
+        <div class="faq-item">
+            <h3>À quoi sert le standard OPTIMADE ?</h3>
+            <p>
+                Chaque base de données (Materials Project, AFLOWlib, COD, NOMAD, JARVIS, OQMD...) avait historiquement sa propre API.
+                <strong>OPTIMADE</strong> définit une API REST et un langage de requête communs : un même script peut ainsi
+                interroger simultanément plusieurs bases de matériaux.
+            </p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Toutes les ressources listées sont-elles open source ?</h3>
+            <p>
+                La grande majorité des bibliothèques (AiiDA, ASE, Pymatgen, MACE, RDKit, NOMAD, COD...) sont open source.
+                Certaines initiatives ou bases spécialisées mentionnées pour leur importance dans l'écosystème sont commerciales
+                ou propriétaires (comme <em>ICSD</em> ou <em>Matlantis</em>), ce qui est explicitement indiqué sur leur fiche.
+            </p>
+        </div>
+
+        <div class="faq-item">
+            <h3>Comment ajouter un nouvel outil ou corriger un lien ?</h3>
+            <p>
+                Rendez-vous dans l'onglet <strong>Contribuer</strong> : vous pouvez consulter le fichier <code>CONTRIBUTING.md</code>,
+                ouvrir une Pull Request sur GitHub, et même générer directement la ligne Markdown formatée pour le <code>README.md</code>.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTRIBUER -->
+<section id="contribute" class="view">
+    <div class="container">
+        <h2 class="section-title">🤝 Contribuer &amp; Licence</h2>
+        <p class="section-sub">
+            Les propositions d'outils, corrections ou ajouts de ressources sont les bienvenues !
+        </p>
+
+        <div class="two-columns">
+            <div class="tool-box">
+                <h3>Générateur de fiche Markdown (pour Pull Request)</h3>
+                <p class="form-sub">
+                    Remplissez ces champs pour générer automatiquement une entrée formatée selon les conventions du
+                    <code>README.md</code> d'InformsLabs.
+                </p>
+
+                <form onsubmit="generateMarkdown(event)" style="padding:0;border:none;box-shadow:none;background:transparent;">
+                    <div class="field">
+                        <label>Nom de l'outil / base / initiative <span class="required">*</span></label>
+                        <input type="text" id="contrib-name" required placeholder="Ex : MatterGen">
+                    </div>
+
+                    <div class="field">
+                        <label>URL officielle ou dépôt GitHub <span class="required">*</span></label>
+                        <input type="url" id="contrib-url" required placeholder="https://github.com/...">
+                    </div>
+
+                    <div class="field">
+                        <label>Langage / Mention (facultatif)</label>
+                        <input type="text" id="contrib-tech" placeholder="Ex : Python / PyTorch, FAIR, Microsoft...">
+                    </div>
+
+                    <div class="field">
+                        <label>Section du README <span class="required">*</span></label>
+                        <select id="contrib-section" required>
+                            <option>Simulation &amp; Gestion de flux de calcul (Workflows)</option>
+                            <option>Graphes de neurones et potentiels d'apprentissage (MLIP)</option>
+                            <option>Analyse &amp; Machine Learning appliqué aux matériaux</option>
+                            <option>Modèles de fondation et initiatives IA</option>
+                            <option>Bases de données de matériaux</option>
+                            <option>Standards et interopérabilité</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Description concise (en français) <span class="required">*</span></label>
+                        <textarea id="contrib-desc" required placeholder="Décrivez brièvement le rôle et la valeur ajoutée de la ressource..."></textarea>
+                    </div>
+
+                    <button type="submit" class="primary-btn-form">Générer le Markdown</button>
+                </form>
+
+                <pre id="md-output" class="code-output" style="display:none;"></pre>
+                <button id="copy-md-btn" onclick="copyMarkdown()" class="secondary-btn" style="display:none;margin-top:10px;">
+                    Copier le Markdown
+                </button>
+            </div>
+
+            <div>
+                <div class="card" style="margin-bottom:16px;">
+                    <h3>Consignes de contribution</h3>
+                    <p>
+                        Avant de soumettre une proposition, vérifiez que l'outil est actif, pertinent pour l'informatique des matériaux,
+                        et accompagné d'une description claire en français.
+                    </p>
+                    <ul>
+                        <li>Consultez le guide <a href="CONTRIBUTING.md" style="color:var(--glitch1);text-decoration:underline;">CONTRIBUTING.md</a></li>
+                        <li>Proposez votre ajout via une <strong>Pull Request</strong> ou une <strong>Issue</strong></li>
+                        <li>Site du projet : <a href="https://teremuhamblin.github.io/InformsLabs/" target="_blank" rel="noopener noreferrer" style="color:var(--glitch1);text-decoration:underline;">teremuhamblin.github.io/InformsLabs</a></li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Licence CC0 1.0 (Domaine Public)</h3>
+                    <p>
+                        InformsLabs est partagé sous licence
+                        <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr" target="_blank" rel="noopener noreferrer" style="color:var(--hacker);text-decoration:underline;">
+                            <strong>CC0 1.0 Universel</strong>
+                        </a>.
+                    </p>
+                    <p style="margin-bottom:0;">
+                        Vous pouvez copier, modifier, distribuer et réutiliser librement ce répertoire, même à des fins commerciales,
+                        sans demander d'autorisation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © InformsLabs – Répertoire en informatique des matériaux •
+    Partagé sous licence
+    <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr" target="_blank" rel="noopener noreferrer">CC0 1.0 (Domaine Public)</a>
+    •
+    <a href="CONTRIBUTING.md">CONTRIBUTING.md</a>
+</footer>
+
+</body>
+</html>
